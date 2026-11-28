@@ -1,6 +1,6 @@
 # Spec: Security questionnaire response service
 
-Status: ready-for-agent
+Status: withdrawn
 
 ## Problem Statement
 

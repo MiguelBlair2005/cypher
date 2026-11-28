@@ -6,4 +6,6 @@ The `Deploy offer to Pages` workflow publishes the `offer/` directory on every p
 
 Live URL: https://miguelblair2005.github.io/cypher/
 
+The offer was withdrawn on 28 November 2026. The page is kept for reference only; see the ADR in `docs/adr/`.
+
 The `github-pages` environment allows branches matching `integration/*`. If the deployment target changes, update that branch policy and the workflow trigger together.

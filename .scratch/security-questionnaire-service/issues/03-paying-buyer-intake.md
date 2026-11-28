@@ -4,7 +4,7 @@
 
 **Blocked by:** 02: First outreach batch
 
-**Status:** ready-for-agent
+**Status:** wontfix
 
 - [ ] The Buyer can send the questionnaire and supporting docs in one step
 - [ ] Every question in the inbound form appears in the intake

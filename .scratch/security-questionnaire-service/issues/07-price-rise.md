@@ -4,7 +4,7 @@
 
 **Blocked by:** 06: Second Buyer reuse
 
-**Status:** ready-for-agent
+**Status:** wontfix
 
 - [ ] The offer shows $1,500
 - [ ] The $750 first-customer price is no longer offered

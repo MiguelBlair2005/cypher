@@ -4,7 +4,7 @@
 
 **Blocked by:** 04: Completed draft with gap flags
 
-**Status:** ready-for-agent
+**Status:** wontfix
 
 - [ ] The Buyer can review the full draft before approving
 - [ ] The Buyer submits the response under their own account

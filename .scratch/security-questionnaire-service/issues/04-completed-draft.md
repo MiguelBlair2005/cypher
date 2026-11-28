@@ -4,7 +4,7 @@
 
 **Blocked by:** 03: Paying Buyer intake
 
-**Status:** ready-for-agent
+**Status:** wontfix
 
 - [ ] Every question has an answer or an explicit gap flag
 - [ ] Every answer traces to a fact the Buyer supplied

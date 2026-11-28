@@ -4,7 +4,7 @@
 
 **Blocked by:** 05: Approval and invoice
 
-**Status:** ready-for-agent
+**Status:** wontfix
 
 - [ ] A second paying Buyer completes intake, draft, approval, and invoice
 - [ ] Generic answers from the first engagement are reused where they apply

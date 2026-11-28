@@ -4,7 +4,7 @@
 
 **Blocked by:** 01: One-page offer live
 
-**Status:** ready-for-agent
+**Status:** wontfix
 
 - [ ] Twenty targeted messages are sent this week to Buyers with a visible questionnaire problem
 - [ ] Each message includes a free draft of the first ten questions built only from facts the Buyer published

@@ -4,7 +4,7 @@
 
 **Blocked by:** 07: Price rise to $1,500
 
-**Status:** ready-for-agent
+**Status:** wontfix
 
 - [ ] Message, reply, and paying-Buyer counts are recorded
 - [ ] Repeated question types across engagements are listed
