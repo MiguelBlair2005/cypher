@@ -5,7 +5,18 @@ import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 
-OFFER = Path(__file__).resolve().parents[1] / "offer" / "index.html"
+ROOT = Path(__file__).resolve().parents[1]
+OFFER = ROOT / "offer" / "index.html"
+DEPLOY = ROOT / "offer" / "DEPLOY.md"
+
+IGNORED_TAGS = ("script", "style")
+
+
+def read_offer():
+    """Return the offer page text, failing clearly if the file is missing."""
+    if not OFFER.is_file():
+        raise AssertionError(f"one-page offer is missing: {OFFER}")
+    return OFFER.read_text(encoding="utf-8")
 
 
 class _VisibleText(HTMLParser):
@@ -14,26 +25,25 @@ class _VisibleText(HTMLParser):
     def __init__(self):
         super().__init__()
         self.parts = []
-        self.ignored = 0
+        self.ignored_depth = 0
 
     def handle_starttag(self, tag, attrs):
-        if tag in ("script", "style"):
-            self.ignored += 1
+        if tag in IGNORED_TAGS:
+            self.ignored_depth += 1
 
     def handle_endtag(self, tag):
-        if tag in ("script", "style") and self.ignored:
-            self.ignored -= 1
+        if tag in IGNORED_TAGS and self.ignored_depth:
+            self.ignored_depth -= 1
 
     def handle_data(self, data):
-        if not self.ignored:
+        if not self.ignored_depth:
             self.parts.append(data)
 
 
 class OnePageOfferTest(unittest.TestCase):
     def page_text(self):
-        self.assertTrue(OFFER.is_file(), f"one-page offer is missing: {OFFER}")
         parser = _VisibleText()
-        parser.feed(OFFER.read_text(encoding="utf-8"))
+        parser.feed(read_offer())
         return " ".join(" ".join(parser.parts).split())
 
     def assertPageSays(self, phrase):
@@ -43,9 +53,18 @@ class OnePageOfferTest(unittest.TestCase):
         self.assertPageSays("completed questionnaire response")
         self.assertPageSays("reusable answer library")
 
-    def test_page_states_price_for_first_customers(self):
+    def test_page_states_price_tiers(self):
         self.assertPageSays("$750")
-        self.assertPageSays("first customers")
+        self.assertPageSays("first five customers")
+        self.assertPageSays("$1,500")
+
+    def test_page_states_scope(self):
+        self.assertPageSays("one questionnaire")
+        self.assertPageSays("150 questions")
+        self.assertPageSays("reusable answer library")
+
+    def test_page_does_not_promise_written_policies(self):
+        self.assertNotIn("written policies", self.page_text().lower())
 
     def test_page_says_buyer_approves_and_submits(self):
         self.assertPageSays("you approve")
@@ -55,17 +74,24 @@ class OnePageOfferTest(unittest.TestCase):
         self.assertPageSays("no compliance, certification, or approval guarantee")
 
     def test_page_invoices_after_approval(self):
-        self.assertPageSays("invoice")
+        self.assertRegex(self.page_text(), r"\binvoice\b")
         self.assertPageSays("after you approve")
 
-    def test_page_is_a_self_contained_linkable_file(self):
-        self.assertTrue(OFFER.is_file(), f"one-page offer is missing: {OFFER}")
-        html = OFFER.read_text(encoding="utf-8")
+    def test_page_is_self_contained(self):
+        html = read_offer()
         self.assertIn("<title>", html)
         self.assertIsNone(
             re.search(r'(?:src|href)\s*=\s*["\'](?:https?:)?//', html),
-            "the page must not depend on external assets so it can be linked on its own",
+            "the page must not depend on external assets",
         )
+
+    def test_deploy_note_states_publication_requirement(self):
+        self.assertTrue(DEPLOY.is_file(), f"deployment note is missing: {DEPLOY}")
+        text = DEPLOY.read_text(encoding="utf-8").lower()
+        self.assertIn("public url", text)
+        self.assertIn("linked from", text)
+        self.assertIn("hosting provider", text)
+        self.assertIn("user decision", text)
 
 
 if __name__ == "__main__":
