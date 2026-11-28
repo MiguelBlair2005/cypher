@@ -4,11 +4,13 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] The page names the deliverable: a completed questionnaire response plus a reusable answer library
-- [ ] The page states $750 for the first customers
-- [ ] The page states that the Buyer approves and submits the response
-- [ ] The page states that no compliance, certification, or approval guarantee is offered
-- [ ] The page states that payment is invoiced after approval
-- [ ] The page can be linked directly from an outreach reply
+Published at https://miguelblair2005.github.io/cypher/
+
+- [x] The page names the deliverable: a completed questionnaire response plus a reusable answer library
+- [x] The page states $750 for the first customers
+- [x] The page states that the Buyer approves and submits the response
+- [x] The page states that no compliance, certification, or approval guarantee is offered
+- [x] The page states that payment is invoiced after approval
+- [x] The page can be linked directly from an outreach reply

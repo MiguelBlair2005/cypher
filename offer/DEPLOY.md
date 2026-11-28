@@ -1,7 +1,7 @@
 # Publishing the one-page offer
 
-`index.html` in this folder is a local file. A local file cannot be linked from an outreach reply. A Buyer cannot open a path on your machine.
+The `Deploy offer to Pages` workflow publishes the `offer/` directory on every push to `integration/security-questionnaire`.
 
-Publish the page to a public URL first. Once it has a public URL, a reply can link to it.
+Live URL: https://miguelblair2005.github.io/cypher/
 
-The hosting provider is a user decision, and it has not been made yet. No provider is chosen or configured here.
+The `github-pages` environment allows branches matching `integration/*`. If the deployment target changes, update that branch policy and the workflow trigger together.
