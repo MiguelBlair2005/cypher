@@ -1,5 +1,7 @@
 # Publishing the one-page offer
 
+A local file cannot be linked from an outreach reply. It needs a public URL. The hosting provider was a user decision: GitHub Pages, chosen on 28 November 2026.
+
 The `Deploy offer to Pages` workflow publishes the `offer/` directory on every push to `integration/security-questionnaire`.
 
 Live URL: https://miguelblair2005.github.io/cypher/
